@@ -13,23 +13,41 @@ app.config['MYSQL_DB'] = os.environ.get('MYSQL_DB', 'default_db')
 # Initialize MySQL
 mysql = MySQL(app)
 
+
 @app.route('/')
 def hello():
-    cur = mysql.connection.cursor()
-    cur.execute('SELECT message FROM messages')
-    messages = cur.fetchall()
-    cur.close()
-    return render_template('index.html', messages=messages)
+    cur = None
+    try:
+        cur = mysql.connection.cursor()
+        cur.execute('SELECT message FROM messages')
+        messages = cur.fetchall()
+        return render_template('index.html', messages=messages)
+    except Exception:
+        app.logger.exception('Failed to load messages from the database')
+        return render_template('index.html', messages=[]), 503
+    finally:
+        if cur is not None:
+            cur.close()
+
 
 @app.route('/submit', methods=['POST'])
 def submit():
     new_message = request.form.get('new_message')
-    cur = mysql.connection.cursor()
-    cur.execute('INSERT INTO messages (message) VALUES (%s)', [new_message])
-    mysql.connection.commit()
-    cur.close()
-    return redirect(url_for('hello'))
+    cur = None
+    try:
+        cur = mysql.connection.cursor()
+        cur.execute('INSERT INTO messages (message) VALUES (%s)', [new_message])
+        mysql.connection.commit()
+        return redirect(url_for('hello'))
+    except Exception:
+        if mysql.connection:
+            mysql.connection.rollback()
+        app.logger.exception('Failed to save message to the database')
+        return redirect(url_for('hello'))
+    finally:
+        if cur is not None:
+            cur.close()
+
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
-
+    app.run(host='0.0.0.0', port=5000, debug=False)

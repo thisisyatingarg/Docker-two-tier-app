@@ -1,24 +1,20 @@
 # Docker-two-tier-app
 2-tier app by using Docker
 
-# After the deployment, you shall face - Programming error (*MySQL error - table not found);
- - Sol: Create the messages table in your MySQL database: (In Mysql running conatiner)
-# Step 1
- ```bash 
-     docker exec -it <ID> sh   #( To enter mysql running container - *ID = container ID) 
-     mysql -u root -p          #(To access MySQL tables, db, etc.) [password - admin]
-```
-# Step 2
-# After above steps you able access and create db, tables in mysql. 
-```bash
-    show databases;   #(To see all present db)
-    use myDB;         #( To changed DB) [*myDB database used in code and config file]
-```
-# Step 3
-# Now Create the messages table in your MySQL(myDB) database:
-```bash
-   CREATE TABLE messages (
-         id INT AUTO_INCREMENT PRIMARY KEY,
-         message TEXT
-   );
-```
+The application initializes its MySQL schema automatically from `message.sql` during container startup, so no manual post-deployment table creation is required.
+
+## Deployment
+
+1. Configure the deployment environment variables used by `docker-compose.yml` as needed:
+   - `MYSQL_USER`
+   - `MYSQL_PASSWORD`
+   - `MYSQL_ROOT_PASSWORD`
+   - `MYSQL_DB`
+2. Start the stack with Docker Compose.
+3. The MySQL container loads the schema from `message.sql` on first startup and the backend connects to the database using the configured values.
+
+## Notes
+
+- The database is intended to be reachable only inside the compose network.
+- If the volume already contains existing MySQL data, schema bootstrap from `message.sql` will not run again; in that case, apply any required schema changes through the normal database migration process.
+

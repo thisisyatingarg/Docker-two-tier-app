@@ -12,6 +12,11 @@ pipeline {
                 sh "docker build . -t flaskapp"
             }
         }
+        stage("Test") {
+            steps{
+                sh "docker run --rm flaskapp python -m py_compile app.py"
+            }
+        }
         stage("Push to Repository") {
             steps{
                 withCredentials([usernamePassword(credentialsId:"dockerhub", passwordVariable:"dockerhubPass", usernameVariable:"dockerhubUser")]) {

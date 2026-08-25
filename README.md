@@ -2,7 +2,8 @@
 2-tier app by using Docker
 
 # After the deployment, you shall face - Programming error (*MySQL error - table not found);
- - Sol: Create the messages table in your MySQL database: (In Mysql running conatiner)
+ - Sol: Create the messages table in your MySQL database automatically during container startup using the `./message.sql` init script mounted into the MySQL container. This script is applied when the database volume is initialized, so the schema is created as part of setup instead of requiring manual operator intervention.
+
 # Step 1
  ```bash 
      docker exec -it <ID> sh   #( To enter mysql running container - *ID = container ID) 

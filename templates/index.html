@@ -100,7 +100,7 @@
         {% endfor %}
 
         <form action="/submit" method="post">
-            <input type="text" name="new_message" placeholder="Enter a new message">
+            <input type="text" name="new_message" placeholder="Enter a new message" maxlength="500" aria-label="New message">
             <input type="submit" value="Submit">
         </form>
     </div>

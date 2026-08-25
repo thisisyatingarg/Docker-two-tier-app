@@ -12,6 +12,11 @@ pipeline {
                 sh "docker build . -t flaskapp"
             }
         }
+        stage("Approval") {
+            steps {
+                input message: 'Approve deployment to proceed with docker-compose restart', ok: 'Deploy'
+            }
+        }
         stage("Push to Repository") {
             steps{
                 withCredentials([usernamePassword(credentialsId:"dockerhub", passwordVariable:"dockerhubPass", usernameVariable:"dockerhubUser")]) {

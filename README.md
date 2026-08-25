@@ -22,3 +22,6 @@
          message TEXT
    );
 ```
+
+# Deployment-managed initialization
+The MySQL container is configured to run `message.sql` automatically from `/docker-entrypoint-initdb.d/` during first startup. This creates the `messages` table as part of normal deployment, so manual table creation is only needed if you are working with an existing database volume that already contains data.

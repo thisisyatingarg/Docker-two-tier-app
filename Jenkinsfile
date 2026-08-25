@@ -10,6 +10,7 @@ pipeline {
         stage("Build or Test") {
             steps{
                 sh "docker build . -t flaskapp"
+                sh "docker run --rm flaskapp python -m pytest"
             }
         }
         stage("Push to Repository") {

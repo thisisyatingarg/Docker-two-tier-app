@@ -4,7 +4,7 @@ pipeline {
     stages{
         stage("Code") {
             steps{
-                git url: "https://github.com/thisisyatingarg/Docker-two-tier-app.git", branch:"master"
+                checkout scm
             }
         }
         stage("Build or Test") {
@@ -24,6 +24,16 @@ pipeline {
         stage("Deploy") {
             steps{
                 sh "docker-compose down && docker-compose up -d"
+            }
+        }
+        stage("Post-deploy Validation") {
+            steps{
+                sh '''
+                    set -e
+                    docker-compose ps
+                    docker-compose exec -T mysql mysqladmin ping -h localhost -uroot -p${MYSQL_ROOT_PASSWORD:-admin}
+                    docker-compose exec -T backend sh -c 'wget -qO- http://localhost:5000/ >/dev/null'
+                '''
             }
         }
     }

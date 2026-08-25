@@ -1,6 +1,13 @@
 # Docker-two-tier-app
 2-tier app by using Docker
 
+# Deployment workflow
+1. Build the application image from the repository revision checked out by your local environment or CI job.
+2. Start the stack with Docker Compose so the backend and MySQL services come up together.
+3. After startup, create the `messages` table in MySQL if it is not already present.
+4. Use the documented backup and restore process for the MySQL volume to protect persistent data.
+5. Validate that the backend is reachable and that database connectivity is working before considering the deployment complete.
+
 # After the deployment, you shall face - Programming error (*MySQL error - table not found);
  - Sol: Create the messages table in your MySQL database: (In Mysql running conatiner)
 # Step 1

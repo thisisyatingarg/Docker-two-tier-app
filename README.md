@@ -22,3 +22,6 @@
          message TEXT
    );
 ```
+
+# Deployment note
+If you deploy a fresh environment and the `messages` table does not exist yet, initialize it before first use or include the table creation in your deployment process. This can also be automated as part of provisioning so the application starts with the required schema already in place.

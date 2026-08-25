@@ -6,21 +6,20 @@ services:
       - "5000:5000"
     environment:
       MYSQL_HOST: mysql
-      MYSQL_USER: admin
-      MYSQL_PASSWORD: admin
+      MYSQL_USER: ${MYSQL_USER:-admin}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-<supplied-at-deployment>}
       MYSQL_DB: myDB
     depends_on:
       - mysql
+    command: sh -c 'until mysqladmin ping -h "$${MYSQL_HOST}" -u "$${MYSQL_USER}" -p"$${MYSQL_PASSWORD}" --silent; do echo "Waiting for MySQL readiness..."; sleep 2; done; exec python app.py'
         
   mysql:
     image: mysql:5.7
-    ports:
-      - "3306:3306"
     environment:
       MYSQL_DATABASE: myDB
-      MYSQL_USER: admin
-      MYSQL_PASSWORD: admin
-      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_USER: ${MYSQL_USER:-admin}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-<supplied-at-deployment>}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-<supplied-at-deployment>}
     
     volumes:
       - ./message.sql:/docker-entrypoint-initdb.d/message.sql

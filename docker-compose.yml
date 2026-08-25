@@ -5,20 +5,18 @@ services:
     ports:
       - "5000:5000"
     environment:
-      MYSQL_HOST: mysql
-      MYSQL_USER: admin
-      MYSQL_PASSWORD: admin
-      MYSQL_DB: myDB
+      MYSQL_HOST: ${MYSQL_HOST:?MYSQL_HOST is required}
+      MYSQL_USER: ${MYSQL_USER:?MYSQL_USER is required}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+      MYSQL_DB: ${MYSQL_DB:?MYSQL_DB is required}
     depends_on:
       - mysql
         
   mysql:
     image: mysql:5.7
-    ports:
-      - "3306:3306"
     environment:
-      MYSQL_DATABASE: myDB
-      MYSQL_USER: admin
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?MYSQL_DATABASE is required}
+      MYSQL_USER: ${MYSQL_USER:?MYSQL_USER is required}
       MYSQL_PASSWORD: admin
       MYSQL_ROOT_PASSWORD: admin
     

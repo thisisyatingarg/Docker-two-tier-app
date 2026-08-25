@@ -22,3 +22,7 @@
          message TEXT
    );
 ```
+
+# Initial schema provisioning
+The application schema is initialized during deployment by the database startup flow, so no manual post-deploy table creation is required.
+If you are performing a fresh environment setup, run the same initialization step used by deployment before starting the application so the `messages` table exists consistently.

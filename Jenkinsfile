@@ -12,6 +12,16 @@ pipeline {
                 sh "docker build . -t flaskapp"
             }
         }
+        stage("Validate") {
+            steps{
+                sh "docker run --rm flaskapp python -m compileall ."
+            }
+        }
+        stage("Approval") {
+            steps{
+                input message: "Approve release deployment to proceed", ok: "Deploy"
+            }
+        }
         stage("Push to Repository") {
             steps{
                 withCredentials([usernamePassword(credentialsId:"dockerhub", passwordVariable:"dockerhubPass", usernameVariable:"dockerhubUser")]) {

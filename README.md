@@ -22,3 +22,6 @@
          message TEXT
    );
 ```
+
+# Automated initialization
+The MySQL container automatically runs `./message.sql` on first startup through the compose volume mount, so the messages table is created without a manual post-deploy step.

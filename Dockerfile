@@ -9,10 +9,12 @@ RUN apt-get update -y \
 
 COPY requirements.txt .
 
-RUN pip install mysqlclient
 RUN pip install -r requirements.txt
 
 COPY . .
+
+RUN useradd -m appuser && chown -R appuser:appuser /app
+USER appuser
 
 CMD ["python","app.py"]
 

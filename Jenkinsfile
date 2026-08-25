@@ -12,10 +12,18 @@ pipeline {
                 sh "docker build . -t flaskapp"
             }
         }
+        stage("Verify") {
+            steps{
+                sh "docker run -d --rm --name flaskapp_verify flaskapp"
+                sh "sleep 10"
+                sh "docker logs flaskapp_verify"
+                sh "docker rm -f flaskapp_verify"
+            }
+        }
         stage("Push to Repository") {
             steps{
                 withCredentials([usernamePassword(credentialsId:"dockerhub", passwordVariable:"dockerhubPass", usernameVariable:"dockerhubUser")]) {
-                    sh "docker login -u ${env.dockerhubUser} -p ${env.dockerhubPass}"
+                    sh 'echo "$dockerhubPass" | docker login -u "$dockerhubUser" --password-stdin'
                     sh "docker tag flaskapp ${env.dockerhubUser}/flaskapp:latest"
                     sh "docker push ${env.dockerhubUser}/flaskapp:latest"
                 }

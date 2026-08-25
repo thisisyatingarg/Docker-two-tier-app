@@ -1,13 +1,13 @@
 version: '3'
 services:
   backend:
-    image: thisisyatingarg/flaskapp:latest
+    image: thisisyatingarg/flaskapp:1.0.0
     ports:
       - "5000:5000"
     environment:
       MYSQL_HOST: mysql
-      MYSQL_USER: admin
-      MYSQL_PASSWORD: admin
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       MYSQL_DB: myDB
     depends_on:
       - mysql
@@ -18,9 +18,9 @@ services:
       - "3306:3306"
     environment:
       MYSQL_DATABASE: myDB
-      MYSQL_USER: admin
-      MYSQL_PASSWORD: admin
-      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     
     volumes:
       - ./message.sql:/docker-entrypoint-initdb.d/message.sql
